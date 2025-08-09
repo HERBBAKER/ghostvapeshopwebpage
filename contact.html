@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Vape | Contact & FAQ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="smoke-bg">
+    <!-- SVG animated smoke overlay for extra effect -->
+    <svg class="smoke-svg" viewBox="0 0 1920 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smokeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#7f5cff" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <path id="smoke1" d="M0,300 Q480,200 960,300 T1920,300 V400 H0 Z" fill="url(#smokeGrad)">
+        <animate attributeName="d" dur="12s" repeatCount="indefinite"
+          values="M0,300 Q480,200 960,300 T1920,300 V400 H0 Z;
+                  M0,320 Q480,250 960,320 T1920,320 V400 H0 Z;
+                  M0,300 Q480,200 960,300 T1920,300 V400 H0 Z"/>
+      </path>
+      <path id="smoke2" d="M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z" fill="url(#smokeGrad)" opacity="0.7">
+        <animate attributeName="d" dur="16s" repeatCount="indefinite"
+          values="M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z;
+                  M0,370 Q600,300 1200,370 T1920,370 V400 H0 Z;
+                  M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z"/>
+      </path>
+    </svg>
+    <nav class="navbar">
+        <div class="logo">GHOST VAPE</div>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="productspage.html">Products</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+    <header class="products-hero">
+        <h1>Contact & FAQ</h1>
+        <p>We're here to help! Reach out or find answers to common questions below.</p>
+    </header>
+    <section class="contact-section" style="max-width:900px;margin:2rem auto 2rem auto;background:rgba(20,20,40,0.85);border-radius:20px;box-shadow:0 0 24px #7f5cff22;padding:2rem 2rem 1.5rem 2rem;">
+        <h2 style="color:#7f5cff;font-family:'Orbitron',Arial,sans-serif;text-align:center;">Contact Us</h2>
+        <form class="contact-form" style="display:flex;flex-direction:column;gap:1.2rem;max-width:500px;margin:0 auto;">
+            <input type="text" name="name" placeholder="Your Name" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <input type="email" name="email" placeholder="Your Email" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <textarea name="message" placeholder="Your Message" rows="5" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;"></textarea>
+            <button type="submit" class="cta-btn" style="max-width:200px;align-self:center;">Send Message</button>
+        </form>
+        <div style="text-align:center;color:#b3b3ff;margin-top:1.5rem;">
+            <p><strong>Email:</strong> support@ghostvape.com</p>
+            <p><strong>Phone:</strong> +27 67 842 6815</p>
+            <p><strong>Address:</strong> 1436 Bhema Lane, Gauteng, Pretoria, South Africa</p>
+        </div>
+    </section>
+    <section class="faq-section" style="max-width:900px;margin:2rem auto 2rem auto;background:rgba(20,20,40,0.85);border-radius:20px;box-shadow:0 0 24px #7f5cff22;padding:2rem 2rem 1.5rem 2rem;">
+        <h2 style="color:#7f5cff;font-family:'Orbitron',Arial,sans-serif;text-align:center;">Frequently Asked Questions</h2>
+        <div class="faq-list" style="margin-top:1.5rem;">
+            <div class="faq-item" style="margin-bottom:1.2rem;">
+                <strong>Q: Do you offer delivery?</strong>
+                <p>A: Yes, we deliver nationwide in South Africa. Delivery times vary by location.</p>
+            </div>
+            <div class="faq-item" style="margin-bottom:1.2rem;">
+                <strong>Q: Are your products authentic?</strong>
+                <p>A: Absolutely! We only stock genuine, high-quality vape products and accessories.</p>
+            </div>
+            <div class="faq-item" style="margin-bottom:1.2rem;">
+                <strong>Q: Can I get advice on which vape is right for me?</strong>
+                <p>A: Of course! Contact us or visit our store for expert recommendations tailored to your needs.</p>
+            </div>
+            <div class="faq-item" style="margin-bottom:1.2rem;">
+                <strong>Q: What payment methods do you accept?</strong>
+                <p>A: We accept EFT, credit/debit cards, and secure online payments.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Q: How do I track my order?</strong>
+                <p>A: After placing your order, you will receive a tracking link via email.</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Ghost Vape. All rights reserved.</p>
+    </footer>
+</footer>
+    <!-- Floating Cart -->
+    <div id="floating-cart" style="position:fixed;bottom:30px;right:30px;width:320px;max-width:90vw;background:rgba(20,20,40,0.98);color:#fff;border-radius:18px;box-shadow:0 0 24px #7f5cff88;z-index:1001;padding:0.5rem 1rem 1rem 1rem;display:none;transition:box-shadow 0.2s;">
+        <!-- Cart content rendered by JS -->
+    </div>
+    <button id="cart-float-btn" style="position:fixed;bottom:30px;right:30px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7f5cff,#00eaff);box-shadow:0 0 16px #7f5cff88;z-index:1002;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;transition:background 0.2s;">
+        🛒
+    </button>
+    <script src="ghostcart.js"></script>
+    <script>
+        // Floating cart button
+        document.getElementById('cart-float-btn').onclick = function() {
+            const cartEl = document.getElementById('floating-cart');
+            cartEl.style.display = (cartEl.style.display === 'block') ? 'none' : 'block';
+            if (cartEl.style.display === 'block' && typeof renderCart === 'function') renderCart();
+        };
+        // Contact form submit handler
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for contacting Ghost Vape! We have received your message and will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

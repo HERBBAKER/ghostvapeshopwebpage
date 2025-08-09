@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Vape | Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="smoke-bg">
+    <!-- SVG animated smoke overlay for smokescreen background -->
+    <svg class="smoke-svg" viewBox="0 0 1920 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smokeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#7f5cff" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <path id="smoke1" d="M0,300 Q480,200 960,300 T1920,300 V400 H0 Z" fill="url(#smokeGrad)">
+        <animate attributeName="d" dur="12s" repeatCount="indefinite"
+          values="M0,300 Q480,200 960,300 T1920,300 V400 H0 Z;
+                  M0,320 Q480,250 960,320 T1920,320 V400 H0 Z;
+                  M0,300 Q480,200 960,300 T1920,300 V400 H0 Z"/>
+      </path>
+      <path id="smoke2" d="M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z" fill="url(#smokeGrad)" opacity="0.7">
+        <animate attributeName="d" dur="16s" repeatCount="indefinite"
+          values="M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z;
+                  M0,370 Q600,300 1200,370 T1920,370 V400 H0 Z;
+                  M0,350 Q600,250 1200,350 T1920,350 V400 H0 Z"/>
+      </path>
+    </svg>
+    <nav class="navbar">
+        <div class="logo">GHOST VAPE</div>
+        <ul class="nav-links">
+            <li><a href="homepage.html" class="active">Home</a></li>
+            <li><a href="productspage.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span>Ghost Vape</span></h1>
+            <p class="tagline">Elevate your senses. Embrace the vapor.</p>
+            <a href="productspage.html" class="cta-btn">Shop Now</a>
+        </div>
+        <div class="hero-img">
+            <img src="images/WhatsApp Image 2025-08-01 at 14.28.01_f5706cd0.jpg" alt="Ghost Vape Hero" />
+        </div>
+        <div class="smoke-overlay"></div>
+    </header>
+    <section class="featured-products">
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/ghost pro device 2.jpg" alt="Ghost Pro Device">
+                <h3>Ghost Pro Device</h3>
+                <p>Powerful, sleek, and reliable. The ultimate vaping experience.</p>
+                <span class="price">R250.00</span>
+                <button class="card-btn">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/phantom e-liquid.jpg" alt="Phantom E-liquid">
+                <h3>Phantom E-Liquid</h3>
+                <p>Rich flavors, smooth clouds. Available in multiple strengths.</p>
+                <span class="price">R180.00</span>
+                <button class="card-btn">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/ghost pro devices ranges.jpg" alt="Ghost Disposable Vape">
+                <h3>Ghost Disposable</h3>
+                <p>Convenient, compact, and ready to go. No refills needed.</p>
+                <span class="price">R100.00</span>
+                <button class="card-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+    <section class="about">
+        <h2>About Us</h2>
+        <p>At Ghost Vape, we are passionate about delivering the highest quality vaping products. Our mission is to provide safe, innovative, and stylish solutions for every vaper. We believe in quality, safety, and pushing the boundaries of vapor technology. Join the Ghost family and experience the next level of vaping.</p>
+    </section>
+  
+    <!-- Floating Cart -->
+    <div id="floating-cart" style="position:fixed;bottom:30px;right:30px;width:320px;max-width:90vw;background:rgba(20,20,40,0.98);color:#fff;border-radius:18px;box-shadow:0 0 24px #7f5cff88;z-index:1001;padding:0.5rem 1rem 1rem 1rem;display:none;transition:box-shadow 0.2s;">
+        <!-- Cart content rendered by JS -->
+    </div>
+    <button id="cart-float-btn" style="position:fixed;bottom:30px;right:30px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7f5cff,#00eaff);box-shadow:0 0 16px #7f5cff88;z-index:1002;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;transition:background 0.2s;">
+        🛒
+    </button>
+    <script src="ghostcart.js"></script>
+    <script>
+        // Floating cart button
+        document.getElementById('cart-float-btn').onclick = function() {
+            const cartEl = document.getElementById('floating-cart');
+            cartEl.style.display = (cartEl.style.display === 'block') ? 'none' : 'block';
+            if (cartEl.style.display === 'block' && typeof renderCart === 'function') renderCart();
+        };
+    </script> 
+    <footer> 
+        <p>&copy; 2025 Ghost Vape. All rights reserved.</p>
+    </footer>
+</body>
+</html>

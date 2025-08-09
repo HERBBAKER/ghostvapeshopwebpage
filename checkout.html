@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Vape | Checkout</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="smoke-bg">
+    <nav class="navbar">
+        <div class="logo">GHOST VAPE</div>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="productspage.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <header class="products-hero">
+        <h1>Checkout</h1>
+        <p>Complete your order below.</p>
+    </header>
+    <section class="checkout-section" style="max-width:900px;margin:2rem auto;background:rgba(20,20,40,0.85);border-radius:20px;box-shadow:0 0 24px #7f5cff22;padding:2rem;">
+        <form id="checkout-form" style="display:flex;flex-direction:column;gap:1.2rem;max-width:500px;margin:0 auto;">
+            <input type="text" name="name" placeholder="Full Name" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <input type="email" name="email" placeholder="Email Address" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <input type="text" name="address" placeholder="Delivery Address" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <input type="text" name="phone" placeholder="Phone Number" required style="padding:0.7rem 1rem;border-radius:10px;border:none;font-size:1rem;">
+            <h3 style="color:#7f5cff;">Your Cart</h3>
+            <div id="checkout-cart" style="background:rgba(30,30,50,0.95);border-radius:12px;padding:1rem;color:#fff;"></div>
+            <button type="submit" class="cta-btn" style="max-width:200px;align-self:center;">Place Order</button>
+        </form>
+        <div id="order-success" style="display:none;text-align:center;color:#00eaff;margin-top:2rem;font-size:1.2rem;">
+            Thank you for your order! We will contact you soon.
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Ghost Vape. All rights reserved.</p>
+    </footer>
+    <script>
+        // Load cart from localStorage
+        function loadCart() {
+            const saved = localStorage.getItem('ghostCart');
+            return saved ? JSON.parse(saved) : [];
+        }
+
+        // Render cart summary
+        function renderCheckoutCart() {
+            const cart = loadCart();
+            const cartDiv = document.getElementById('checkout-cart');
+            if (!cartDiv) return; // Fix: Ensure cartDiv exists
+            if (!cart.length) {
+                cartDiv.innerHTML = "<em>Your cart is empty.</em>";
+                return;
+            }
+            let html = "<ul style='list-style:none;padding:0;'>";
+            let total = 0;
+            cart.forEach(item => {
+                html += `<li style="margin-bottom:0.5rem;">${item.name} x${item.qty} <span style="float:right;">R${(item.price * item.qty).toFixed(2)}</span></li>`;
+                total += item.price * item.qty;
+            });
+            html += `</ul><div style="text-align:right;font-weight:bold;color:#00eaff;">Total: R${total.toFixed(2)}</div>`;
+            cartDiv.innerHTML = html;
+        }
+
+        // Handle checkout form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCheckoutCart();
+            const form = document.getElementById('checkout-form');
+            if (!form) return; // Fix: Ensure form exists
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                // Collect user info
+                const formData = new FormData(this);
+                const user = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    address: formData.get('address'),
+                    phone: formData.get('phone')
+                };
+                const cart = loadCart();
+                if (!cart.length) {
+                    alert('Your cart is empty!');
+                    return;
+                }
+                // For demo: Show success, clear cart
+                document.getElementById('order-success').style.display = 'block';
+                this.style.display = 'none';
+                localStorage.removeItem('ghostCart');
+                // In production: send user+cart to backend here
+                // fetch('/api/order', { method: 'POST', body: JSON.stringify({user,cart}), headers: {'Content-Type':'application/json'} })
+            };
+        });
+    </script>
+</body>
+</html>
